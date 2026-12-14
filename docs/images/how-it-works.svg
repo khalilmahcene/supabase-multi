@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" font-family="DejaVu Sans, Segoe UI, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#64748B"/>
+    </marker>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2DD4BF"/><stop offset="1" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="560" rx="24" fill="#0B1222"/>
+
+  <!-- agent -->
+  <rect x="48" y="200" width="250" height="160" rx="18" fill="#111C33" stroke="#334155" stroke-width="2"/>
+  <text x="173" y="262" fill="#F1F5F9" font-size="24" font-weight="bold" text-anchor="middle">Claude Code</text>
+  <text x="173" y="294" fill="#94A3B8" font-size="18" text-anchor="middle">or Codex</text>
+  <text x="173" y="330" fill="#2DD4BF" font-size="15" text-anchor="middle">"run SQL on project X"</text>
+
+  <!-- plugin -->
+  <rect x="380" y="70" width="400" height="420" rx="22" fill="#0F172A" stroke="#2DD4BF" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="580" y="112" fill="#F1F5F9" font-size="22" font-weight="bold" text-anchor="middle">supabase-multi</text>
+  <text x="580" y="140" fill="#94A3B8" font-size="15" text-anchor="middle">finds which account owns project X</text>
+
+  <rect x="420" y="172" width="320" height="72" rx="16" fill="url(#bar)"/>
+  <circle cx="455" cy="208" r="10" fill="#0B1222"/><circle cx="455" cy="208" r="5" fill="#A7F3D0"/>
+  <text x="480" y="203" fill="#0B1222" font-size="18" font-weight="bold">supabase-1</text>
+  <text x="480" y="226" fill="#0B1222" font-size="14">connected</text>
+
+  <rect x="420" y="266" width="320" height="72" rx="16" fill="url(#bar)"/>
+  <circle cx="455" cy="302" r="10" fill="#0B1222"/><circle cx="455" cy="302" r="5" fill="#A7F3D0"/>
+  <text x="480" y="297" fill="#0B1222" font-size="18" font-weight="bold">supabase-2</text>
+  <text x="480" y="320" fill="#0B1222" font-size="14">connected</text>
+
+  <rect x="422" y="362" width="316" height="68" rx="14" fill="none" stroke="#38BDF8" stroke-width="3" stroke-dasharray="12 9"/>
+  <text x="580" y="402" fill="#38BDF8" font-size="17" text-anchor="middle">supabase-3 · free  (+ add-account)</text>
+
+  <!-- accounts -->
+  <rect x="870" y="160" width="290" height="96" rx="16" fill="#111C33" stroke="#334155" stroke-width="2"/>
+  <text x="1015" y="200" fill="#F1F5F9" font-size="19" font-weight="bold" text-anchor="middle">Account A</text>
+  <text x="1015" y="228" fill="#94A3B8" font-size="15" text-anchor="middle">Org: My Agency · 2 projects</text>
+
+  <rect x="870" y="254" width="290" height="96" rx="16" fill="#111C33" stroke="#2DD4BF" stroke-width="3"/>
+  <text x="1015" y="294" fill="#F1F5F9" font-size="19" font-weight="bold" text-anchor="middle">Account B</text>
+  <text x="1015" y="322" fill="#2DD4BF" font-size="15" text-anchor="middle">Org: Side Projects · project X</text>
+
+  <text x="1015" y="410" fill="#64748B" font-size="14" text-anchor="middle">each account signs in once</text>
+  <text x="1015" y="432" fill="#64748B" font-size="14" text-anchor="middle">on Supabase's own page</text>
+
+  <!-- arrows -->
+  <line x1="300" y1="280" x2="372" y2="280" stroke="#64748B" stroke-width="3" marker-end="url(#a)"/>
+  <line x1="742" y1="208" x2="862" y2="208" stroke="#64748B" stroke-width="3" marker-end="url(#a)"/>
+  <line x1="742" y1="302" x2="862" y2="302" stroke="#2DD4BF" stroke-width="4" marker-end="url(#a)"/>
+  <text x="802" y="290" fill="#2DD4BF" font-size="14" text-anchor="middle">SQL</text>
+</svg>

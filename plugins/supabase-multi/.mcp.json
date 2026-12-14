@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "supabase-1": { "type": "http", "url": "https://mcp.supabase.com/mcp?read_only=false" },
+    "supabase-2": { "type": "http", "url": "https://mcp.supabase.com/mcp?read_only=false&experimental_apps=false" },
+    "supabase-3": { "type": "http", "url": "https://mcp.supabase.com/mcp?read_only=false&experimental_apps=false&openai_plugin_extensions=false" }
+  }
+}

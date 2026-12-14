@@ -1,0 +1,12 @@
+{
+  "name": "khalilmahcene",
+  "description": "Plugins by Khalil Mohsen for Claude Code and Codex.",
+  "owner": { "name": "Khalil Mohsen", "url": "https://github.com/khalilmahcene" },
+  "plugins": [
+    {
+      "name": "supabase-multi",
+      "source": "./plugins/supabase-multi",
+      "description": "Connect up to 3 Supabase accounts to Claude Code or Codex with a browser sign-in. Each task goes to the account that owns the project."
+    }
+  ]
+}

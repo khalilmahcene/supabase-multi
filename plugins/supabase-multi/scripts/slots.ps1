@@ -77,14 +77,22 @@ switch ($Action) {
     $p = Start-Process powershell -ArgumentList $argList -WindowStyle Hidden -PassThru
     Write-Output "Browser opening for $slot. Waiting up to $WaitSeconds s for the user to approve..."
     $deadline = (Get-Date).AddSeconds($WaitSeconds)
-    while (-not $p.HasExited -and (Get-Date) -lt $deadline) { Start-Sleep -Seconds 1 }
+    # `codex mcp login` can keep running after it has signed in, so watch the log as well as the process.
+    $okPattern = 'EXIT:0|Authenticated with|Successfully logged in'
+    $signedIn = $false
+    while (-not $p.HasExited -and (Get-Date) -lt $deadline) {
+      if ((Test-Path $log) -and ((Get-Content $log -Raw) -match $okPattern)) { $signedIn = $true; break }
+      Start-Sleep -Seconds 1
+    }
     if (-not $p.HasExited) {
       taskkill /PID $p.Id /T /F | Out-Null # also stops the waiting CLI and frees its callback port
-      Write-Output "TIMEOUT: sign-in for $slot was not approved within $WaitSeconds s. Nothing changed."
-      exit 2
+      if (-not $signedIn) {
+        Write-Output "TIMEOUT: sign-in for $slot was not approved within $WaitSeconds s. Nothing changed."
+        exit 2
+      }
     }
     $text = if (Test-Path $log) { Get-Content $log -Raw } else { '' }
-    if (-not ($text -match 'EXIT:0' -or $text -match 'Authenticated with')) {
+    if ($text -notmatch $okPattern) {
       Show-Page "result-$slot" 'failed' 'Not connected' "<p>The Supabase sign-in did not finish. Go back to $Client and try again.</p>"
       Write-Output "FAILED: $slot`n$text"
       exit 1
@@ -149,5 +157,12 @@ switch ($Action) {
     Set-Label $k $(if ($cur) { $cur.organization }) $(if ($cur) { $cur.orgId }) $Email
     Write-Output "LABELED: $slot = $Email"
   }
-  'labels' { if (Test-Path $labelsFile) { Get-Content $labelsFile -Raw } else { '{}' } }
+  'labels' {
+    # Each program keeps its own sign-ins, so show only this program's slots.
+    $own = New-Object psobject
+    foreach ($pr in (Read-Labels).PSObject.Properties) {
+      if ($pr.Name -like "$Client/*") { $own | Add-Member -NotePropertyName $pr.Name -NotePropertyValue $pr.Value }
+    }
+    $own | ConvertTo-Json -Depth 4
+  }
 }

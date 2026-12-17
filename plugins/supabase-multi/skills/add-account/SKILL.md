@@ -18,11 +18,11 @@ Run `claude mcp list` (Claude Code) or `codex mcp list` (Codex). If all three sl
 
 ## 2. Before signing in
 
-Tell the user in two short lines: the browser opens on the Supabase page by itself; sign in, choose the organization, approve. Then a small page in the browser shows whether the account was added. If any slot is already connected, add: if the browser is still signed in to supabase.com with an account that is already connected, it will be refused, so sign out there first to add a different one.
+Tell the user in two short lines: the browser opens on the Supabase page by itself; sign in, choose the organization, approve. Then a small page in the browser shows whether the account was added. If any slot is already connected in this same program, add: if the browser is still signed in to supabase.com with an account that is already connected, it will be refused, so sign out there first to add a different one. Claude Code and Codex keep separate sign-ins: accounts connected in the other program do not count here and are never mentioned. Get labels with `-Action labels -Client <this program>`.
 
 ## 3. Sign in (no window opens)
 
-**Windows:** run the helper with `-Action connect -Server <first free slot>`. It opens the browser, waits for approval, checks for duplicates, and shows the result in the browser. Give the shell command a timeout of at least 420 seconds. Read its last line:
+**Windows:** run the helper with `-Action connect -Server <first free slot>`. It opens the browser, waits for approval, checks for duplicates, and shows the result in the browser. Give the shell command a timeout of at least 420 seconds. The helper writes to `~/.supabase-multi/` and opens the browser, so in a sandboxed agent such as Codex, run it with the permission to write outside the workspace from the start instead of letting the first attempt fail. Read its last line:
 
 - `CONNECTED: <slot> = <organization>` → added. Go to step 4.
 - `DUPLICATE: ...` → the script already signed the slot out and told the user in the browser. Repeat it in the chat in plain words. If it says the account has more than one organization, offer to try again and pick an organization that is not connected yet. Otherwise say this account has nothing else to add and a different email is needed (sign out of supabase.com in the browser first).

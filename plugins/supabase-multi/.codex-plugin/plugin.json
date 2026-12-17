@@ -1,6 +1,6 @@
 {
   "name": "supabase-multi",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Connect up to 3 Supabase accounts with a browser sign-in; the agent works on each project in the account that owns it. Not affiliated with Supabase.",
   "keywords": ["supabase", "multi-account", "database", "postgres", "mcp"],
   "skills": "./skills",
